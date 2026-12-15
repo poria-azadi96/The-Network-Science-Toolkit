@@ -1,0 +1,7 @@
+Model,N,E,Clustering,Mean_Path_LCC,Max_k
+Lattice,250,750,0.6,21.25,6
+Erdos-Renyi,250,750,0.029,3.29,14
+Watts-Strogatz,250,750,0.532,6.03,8
+Barabasi-Albert,250,741,0.086,2.94,45
+Configuration (BA deg),250,713,0.068,3.07,37
+Random Geometric,250,775,0.63,9.49,14
