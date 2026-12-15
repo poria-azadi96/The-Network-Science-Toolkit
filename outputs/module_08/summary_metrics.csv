@@ -1,0 +1,7 @@
+audit_item,value
+SocioPatterns_false_static_paths,0.0
+SocioPatterns_burstiness_B,0.231
+Pure_noise_corr_edges_tau_0.12,20.0
+Pure_noise_GGM_edges,5.0
+arXiv_missing_subfaces,526.0
+LinkPred_AA_AUROC,0.779

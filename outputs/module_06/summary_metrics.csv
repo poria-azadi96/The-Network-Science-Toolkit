@@ -1,0 +1,7 @@
+metric,value
+lambda_c_hmf_sis,0.085156391249322
+lambda_c_qmf_sis,0.09436292419358111
+T_c_sir_percolation,0.09308300395256917
+T_c_nb_sir,0.11560437202264726
+star_hub_ipr,0.19663650148243977
+sensor_lead_time_steps,-0.02609523809523809
