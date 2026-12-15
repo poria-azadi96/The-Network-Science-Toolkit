@@ -5,6 +5,7 @@ from . import (
     meanfield_spreading,
     null_models_communities,
     percolation_cascades,
+    plotting_style,
     representation_spectral,
     sync_control,
     temporal_higherorder_audit,
@@ -19,4 +20,5 @@ __all__ = [
     "meanfield_spreading",
     "sync_control",
     "temporal_higherorder_audit",
+    "plotting_style",
 ]

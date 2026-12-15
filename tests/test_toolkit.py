@@ -171,3 +171,12 @@ def test_module8_temporal_higherorder_and_ggm():
     noise = rng.normal(size=(250, 15))
     res_corr = m8.correlation_thresholding_vs_ggm(noise, corr_threshold=0.12)
     assert res_corr["corr_edges"] >= res_corr["ggm_edges"]
+
+
+def test_plotting_style_and_palette():
+    from shared_utils import plotting_style as ps
+
+    ps.apply_workshop_style()
+    for key in ("bg", "charcoal", "cobalt", "teal", "amber", "emerald", "crimson", "lightgray"):
+        assert key in ps.PALETTE
+    assert ps.PALETTE["bg"] == "#FFFFFF"
