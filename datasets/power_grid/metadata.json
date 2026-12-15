@@ -1,0 +1,7 @@
+{
+  "name": "US Western Power Grid (Compact Offline Benchmark)",
+  "source_citation": "Watts & Strogatz (1998), Nature 393:440-442",
+  "nodes": 486,
+  "edges": 660,
+  "caveat": "Topological analysis of the power grid graph alone does NOT determine real AC/DC electrical power-flow stability or voltage collapse."
+}

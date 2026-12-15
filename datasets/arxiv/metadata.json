@@ -1,0 +1,7 @@
+{
+  "name": "arXiv Directed Citations & Co-Authorship Hyperedges",
+  "citation_nodes": 600,
+  "citation_edges": 2090,
+  "coauthorship_hyperedges": 220,
+  "caveat": "Finite-time citation windows truncate heavy tails; clique projection erases group size."
+}

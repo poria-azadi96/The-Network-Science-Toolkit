@@ -1,0 +1,6 @@
+{
+  "name": "Yeast PPI Curated Functional Benchmark",
+  "nodes": 250,
+  "edges": 1128,
+  "caveat": "Biological functional annotations (GO terms / protein complexes) are external validation evidence, NOT absolute ground truth."
+}

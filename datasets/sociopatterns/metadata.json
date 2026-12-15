@@ -1,0 +1,7 @@
+{
+  "name": "SocioPatterns Temporal Contact Stream (Offline Benchmark)",
+  "nodes": 100,
+  "events": 1638,
+  "t_max": 4142,
+  "caveat": "Static aggregation invents impossible non-causal time-violating paths."
+}
