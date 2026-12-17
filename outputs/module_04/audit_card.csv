@@ -1,0 +1,2 @@
+check,status,metric,explanation
+9. Bottleneck 4-Signal,PASS,"neg_OR=60/80, neg_Forman=80/80, graph_bridges=6",Cross-checked negative curvature against graph cut-bridges; never equate Forman < 0 on hub leaves with structural collapse.
