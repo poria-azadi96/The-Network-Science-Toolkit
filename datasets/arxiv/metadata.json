@@ -3,5 +3,7 @@
   "citation_nodes": 600,
   "citation_edges": 2090,
   "coauthorship_hyperedges": 220,
-  "caveat": "Finite-time citation windows truncate heavy tails; clique projection erases group size."
+  "caveat": "Finite-time citation windows truncate heavy tails; clique projection erases group size.",
+  "dataset_mode": "compact_classroom_subsample",
+  "full_benchmark_reference": "Full arXiv Hep-Th/Hep-Ph citation benchmarks span N~27,000-34,000 papers (higher statistical power for Vuong tests)"
 }

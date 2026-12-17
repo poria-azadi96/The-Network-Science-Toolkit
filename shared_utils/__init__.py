@@ -1,5 +1,6 @@
 """Shared scientific utilities for The-Network-Science-Toolkit."""
 from . import (
+    audit_runner,
     generative_atlas_powerlaw,
     geometry_curvature,
     meanfield_spreading,
@@ -12,6 +13,7 @@ from . import (
 )
 
 __all__ = [
+    "audit_runner",
     "representation_spectral",
     "null_models_communities",
     "generative_atlas_powerlaw",

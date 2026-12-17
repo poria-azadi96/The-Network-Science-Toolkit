@@ -76,7 +76,9 @@ def load_power_grid(download: bool = False, seed: int = 42) -> tuple[nx.Graph, d
         df = pd.DataFrame(list(g.edges()), columns=["source", "target"])
         df.to_csv(edge_file, index=False)
         meta = {
-            "name": "US Western Power Grid (Compact Offline Benchmark)",
+            "name": "US Western Power Grid (Compact Classroom Subsample)",
+            "dataset_mode": "compact_classroom_subsample",
+            "full_benchmark_reference": "Watts & Strogatz (1998) full US Western Power Grid: N=4,941, E=6,594",
             "source_citation": "Watts & Strogatz (1998), Nature 393:440-442",
             "nodes": g.number_of_nodes(),
             "edges": g.number_of_edges(),
@@ -90,6 +92,10 @@ def load_power_grid(download: bool = False, seed: int = 42) -> tuple[nx.Graph, d
         df = pd.read_csv(edge_file)
         g = nx.from_pandas_edgelist(df, "source", "target")
         meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        if "dataset_mode" not in meta:
+            meta["dataset_mode"] = "compact_classroom_subsample"
+            meta["full_benchmark_reference"] = "Watts & Strogatz (1998) full US Western Power Grid: N=4,941, E=6,594"
+            meta_file.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
     return g, meta
 
@@ -145,7 +151,9 @@ def load_yeast_ppi(seed: int = 42) -> tuple[nx.Graph, dict[int, int], dict[str, 
             label_file, index=False
         )
         meta = {
-            "name": "Yeast PPI Curated Functional Benchmark",
+            "name": "Yeast PPI Curated Functional Benchmark (Classroom Subsample)",
+            "dataset_mode": "compact_classroom_subsample",
+            "full_benchmark_reference": "Full Saccharomyces cerevisiae PPI benchmarks typically span N~2,000-6,000 proteins",
             "nodes": g.number_of_nodes(),
             "edges": g.number_of_edges(),
             "caveat": (
@@ -160,6 +168,10 @@ def load_yeast_ppi(seed: int = 42) -> tuple[nx.Graph, dict[int, int], dict[str, 
         g = nx.from_pandas_edgelist(df_e, "protein_a", "protein_b")
         labels = dict(zip(df_l["node"], df_l["functional_complex"]))
         meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        if "dataset_mode" not in meta:
+            meta["dataset_mode"] = "compact_classroom_subsample"
+            meta["full_benchmark_reference"] = "Full Saccharomyces cerevisiae PPI benchmarks typically span N~2,000-6,000 proteins"
+            meta_file.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
     return g, labels, meta
 
@@ -200,7 +212,9 @@ def load_arxiv(seed: int = 42) -> tuple[nx.DiGraph, list[tuple[int, ...]], dict[
         pd.DataFrame(list(g_cit.edges()), columns=["citing", "cited"]).to_csv(cite_file, index=False)
         hyper_file.write_text(json.dumps(hyperedges), encoding="utf-8")
         meta = {
-            "name": "arXiv Directed Citations & Co-Authorship Hyperedges",
+            "name": "arXiv Directed Citations & Co-Authorship Hyperedges (Classroom Subsample)",
+            "dataset_mode": "compact_classroom_subsample",
+            "full_benchmark_reference": "Full arXiv Hep-Th/Hep-Ph citation benchmarks span N~27,000-34,000 papers (higher statistical power for Vuong tests)",
             "citation_nodes": g_cit.number_of_nodes(),
             "citation_edges": g_cit.number_of_edges(),
             "coauthorship_hyperedges": len(hyperedges),
@@ -212,6 +226,10 @@ def load_arxiv(seed: int = 42) -> tuple[nx.DiGraph, list[tuple[int, ...]], dict[
         g_cit = nx.from_pandas_edgelist(df_c, "citing", "cited", create_using=nx.DiGraph)
         hyperedges = [tuple(e) for e in json.loads(hyper_file.read_text(encoding="utf-8"))]
         meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        if "dataset_mode" not in meta:
+            meta["dataset_mode"] = "compact_classroom_subsample"
+            meta["full_benchmark_reference"] = "Full arXiv Hep-Th/Hep-Ph citation benchmarks span N~27,000-34,000 papers (higher statistical power for Vuong tests)"
+            meta_file.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
     return g_cit, hyperedges, meta
 
@@ -247,7 +265,9 @@ def load_sociopatterns(seed: int = 42) -> tuple[pd.DataFrame, dict[str, Any]]:
         df = pd.DataFrame(events, columns=["u", "v", "t"])
         df.to_csv(stream_file, index=False)
         meta = {
-            "name": "SocioPatterns Temporal Contact Stream (Offline Benchmark)",
+            "name": "SocioPatterns Temporal Contact Stream (Classroom Subsample)",
+            "dataset_mode": "compact_classroom_subsample",
+            "full_benchmark_reference": "Full SocioPatterns conference/hospital streams span 10,000-100,000+ timed contact events",
             "nodes": n_people,
             "events": len(df),
             "t_max": int(df["t"].max()),
@@ -257,6 +277,10 @@ def load_sociopatterns(seed: int = 42) -> tuple[pd.DataFrame, dict[str, Any]]:
     else:
         df = pd.read_csv(stream_file)
         meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        if "dataset_mode" not in meta:
+            meta["dataset_mode"] = "compact_classroom_subsample"
+            meta["full_benchmark_reference"] = "Full SocioPatterns conference/hospital streams span 10,000-100,000+ timed contact events"
+            meta_file.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
     return df, meta
 
@@ -273,3 +297,15 @@ def ensure_all_datasets(download: bool = False) -> dict[str, Any]:
         "arxiv": (arxiv_g.number_of_nodes(), arxiv_g.number_of_edges(), len(arxiv_h), arxiv_meta),
         "sociopatterns": (len(sp_df), sp_meta),
     }
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Verify or fetch workshop datasets.")
+    parser.add_argument("--download", action="store_true", help="Attempt remote fetch where configured.")
+    args = parser.parse_args()
+    summary = ensure_all_datasets(download=args.download)
+    for key, val in summary.items():
+        meta = val[-1]
+        print(f"[{key}] mode={meta.get('dataset_mode')} | {meta.get('name')} | full_ref={meta.get('full_benchmark_reference')}")

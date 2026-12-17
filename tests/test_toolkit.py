@@ -187,3 +187,15 @@ def test_plotting_style_and_palette(tmp_path):
     assert (tmp_path / "summary_metrics.csv").exists()
     assert (tmp_path / "summary_report.md").exists()
     assert (tmp_path / "STUDY_GUIDE.md").exists()
+
+
+def test_executable_audit_runner():
+    from shared_utils import audit_runner as ar
+
+    er = nx.gnm_random_graph(80, 240, seed=42)
+    checks = ar.run_full_audit_card(er, name="ER-Test", seed=42)
+    assert len(checks) == 6
+    comm_check = [c for c in checks if "Community" in c["check"]][0]
+    assert comm_check["status"] == "FAIL"  # Louvain finds clusters in ER while DC-SBM MDL selects K=1
+    md = ar.format_audit_markdown(checks)
+    assert "| Check | Status |" in md
