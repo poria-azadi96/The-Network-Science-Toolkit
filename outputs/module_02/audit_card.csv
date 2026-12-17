@@ -1,0 +1,3 @@
+check,status,metric,explanation
+5. Null-Model Significance,PASS,"obs_tri=381, null=154.3, Z=29.67",Triadic closure exceeds degree-preserving null (|Z|>=2).
+6. Community Robustness,PASS,"Louvain K=6 (Q=0.59), DC-SBM MDL K*=6",DC-SBM MDL supports non-trivial mesoscale block structure beyond pure random null.

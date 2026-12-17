@@ -1,0 +1,2 @@
+check,status,metric,explanation
+8. Heavy-Tail CSN + Vuong,PASS,"alpha=1.85, k_min=3, p_KS=0.97, Vuong_R=28.54 (p=0.00)",Tail passes CSN goodness-of-fit (p_KS >= 0.10) and is not outperformed by Log-Normal.
