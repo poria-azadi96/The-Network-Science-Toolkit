@@ -1,0 +1,7 @@
+check,status,metric,explanation
+1-2. Representation & Connectivity,PASS,"N=120, E=360, components=1",Single connected component; still pair Degree with Betweenness/articulation points to catch low-k bridges.
+3. Sampling Stability,PASS,"<k>=6.00, node_sub=4.07, snowball=5.05",Snowball crawling biases degree upward relative to true <k>; verify metric stability under missingness.
+5. Null-Model Significance,PASS,"obs_tri=217, null=24.5, Z=55.30",Triadic closure exceeds degree-preserving null (|Z|>=2).
+6. Community Robustness,PASS,"Louvain K=9 (Q=0.64), DC-SBM MDL K*=3",DC-SBM MDL supports non-trivial mesoscale block structure beyond pure random null.
+8. Heavy-Tail CSN + Vuong,WARN,n=120,Insufficient tail support for CSN/Vuong test.
+9. Bottleneck 4-Signal,PASS,"neg_OR=46/70, neg_Forman=55/70, graph_bridges=0",Cross-checked negative curvature against graph cut-bridges; never equate Forman < 0 on hub leaves with structural collapse.
