@@ -1,0 +1,3 @@
+check,status,metric,explanation
+1-2. Representation & Connectivity,PASS,"N=486, E=660, components=1",Single connected component; still pair Degree with Betweenness/articulation points to catch low-k bridges.
+3. Sampling Stability,PASS,"<k>=2.72, node_sub=1.84, snowball=2.67",Snowball crawling biases degree upward relative to true <k>; verify metric stability under missingness.

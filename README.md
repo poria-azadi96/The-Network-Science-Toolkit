@@ -8,7 +8,7 @@
 > - **Decision Tree & Method Roles:** [`docs/WHICH_TOOL_WHEN.md`](docs/WHICH_TOOL_WHEN.md)
 > - **Generative & Statistical Model Atlas:** [`docs/MODEL_MECHANISMS_ATLAS.md`](docs/MODEL_MECHANISMS_ATLAS.md)
 > - **12 Classic Conceptual Traps:** [`docs/CONCEPTUAL_TRAPS.md`](docs/CONCEPTUAL_TRAPS.md)
-> - **Visual Study Gallery (40 Figures + 8 Rich `STUDY_GUIDE.md` Files):** [`outputs/README.md`](outputs/README.md)
+> - **Visual Study Gallery (48 Figures + 8 Rich `STUDY_GUIDE.md` Files + Toy Lab Results):** [`outputs/README.md`](outputs/README.md)
 
 ---
 
@@ -105,9 +105,9 @@ The-Network-Science-Toolkit/
 │   ├── sync_control.py
 │   └── temporal_higherorder_audit.py
 ├── notebooks/                    # 8 executed active-learning notebooks (Modules 01–08)
-├── outputs/                      # 40 PNG figures, CSVs, audit cards & STUDY_GUIDE.md files
-│   ├── README.md                 # Visual Study Gallery embedding all 40 figures
-│   └── module_01/ ... module_08/ # fig01..fig05 (.png), STUDY_GUIDE.md, summary_report.md, summary_metrics.csv
+├── outputs/                      # 48 PNG figures, Toy Lab results, CSVs, audit cards & STUDY_GUIDE.md files
+│   ├── README.md                 # Visual Study Gallery embedding all 48 figures
+│   └── module_01/ ... module_08/ # fig00..fig05 (.png), toy_lab_results.md, audit_card.csv, STUDY_GUIDE.md, summary_report.md, summary_metrics.csv
 ├── audit/                        # 10-Point Network Audit Checklist & Live Paper Worksheet
 ├── tests/                        # Automated unit tests (pytest)
 └── run_all_notebooks.py          # One-command batch execution & output regeneration

@@ -79,3 +79,14 @@ def save_study_guide(
     """Export summary CSV, executive summary report, and student STUDY_GUIDE.md."""
     save_module_summary(out_dir, metrics_df, report_md)
     (out_dir / "STUDY_GUIDE.md").write_text(guide_md.strip() + "\n", encoding="utf-8")
+
+
+def save_toy_and_audit(
+    out_dir: Path,
+    toy_md: str,
+    audit_checks: list[dict[str, str]],
+) -> None:
+    """Export standalone Toy Lab / Sandbox walkthrough markdown and executable audit CSV."""
+    (out_dir / "toy_lab_results.md").write_text(toy_md.strip() + "\n", encoding="utf-8")
+    audit_df = pd.DataFrame(audit_checks)
+    (out_dir / "audit_card.csv").write_text(audit_df.to_csv(index=False), encoding="utf-8")
