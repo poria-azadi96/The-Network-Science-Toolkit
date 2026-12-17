@@ -1,7 +1,8 @@
 metric,value
 power_grid_nodes,486.0
 power_grid_edges,660.0
-lambda_2_algebraic_connectivity,0.00085
+lambda_2_power_grid,0.00085
 articulation_points,64.0
-walk_count_A3_0_to_1,2.0
-bridge_node_16_betweenness,0.5333
+walk_A3_0_to_1,2.0
+bridge_16_betweenness,0.5333
+star_hub_eigenvector_share,0.2005

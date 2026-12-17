@@ -1,5 +1,5 @@
 benchmark,louvain_K,louvain_Q,dcsbm_K,nmi_louvain,nmi_dcsbm
 Yeast_PPI,6,0.59,6,0.948,0.969
 ER_Pure_Noise,10,0.365,1,,
-Ring_24_Cliques,14,0.871,7,,
+Ring_20_Cliques,14,0.863,20,,
 Core_Periphery,11,0.204,1,,
