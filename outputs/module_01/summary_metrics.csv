@@ -5,4 +5,4 @@ lambda_2_power_grid,0.00085
 articulation_points,64.0
 walk_A3_0_to_1,2.0
 bridge_16_betweenness,0.5333
-star_hub_eigenvector_share,0.2005
+hub_eigenvector_l2_mass,0.402
