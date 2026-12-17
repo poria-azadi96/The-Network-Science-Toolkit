@@ -1,0 +1,2 @@
+check,status,metric,explanation
+1-2. Representation & Connectivity,PASS,"N=100, E=1008, components=1",Single connected component; still pair Degree with Betweenness/articulation points to catch low-k bridges.
