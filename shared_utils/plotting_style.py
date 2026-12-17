@@ -1,4 +1,4 @@
-"""Shared projector-friendly Matplotlib styling and output export utilities."""
+"""Shared projector-friendly Matplotlib styling and classroom output export utilities."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -28,9 +28,9 @@ def apply_workshop_style() -> None:
         "axes.edgecolor": PALETTE["charcoal"],
         "axes.linewidth": 0.9,
         "axes.labelcolor": PALETTE["charcoal"],
-        "axes.titlesize": 12.5,
+        "axes.titlesize": 12.0,
         "axes.titleweight": "bold",
-        "axes.labelsize": 11.0,
+        "axes.labelsize": 10.5,
         "axes.grid": True,
         "grid.color": PALETTE["lightgray"],
         "grid.linestyle": "-",
@@ -39,14 +39,14 @@ def apply_workshop_style() -> None:
         "text.color": PALETTE["charcoal"],
         "xtick.color": PALETTE["charcoal"],
         "ytick.color": PALETTE["charcoal"],
-        "xtick.labelsize": 9.5,
-        "ytick.labelsize": 9.5,
-        "legend.fontsize": 9.5,
+        "xtick.labelsize": 9.2,
+        "ytick.labelsize": 9.2,
+        "legend.fontsize": 9.0,
         "legend.frameon": False,
         "axes.spines.top": False,
         "axes.spines.right": False,
         "figure.dpi": 130,
-        "savefig.dpi": 300,
+        "savefig.dpi": 220,
         "mathtext.fontset": "stixsans",
     })
 
@@ -58,17 +58,24 @@ def get_module_output_dir(module_num: int, repo_root: Path) -> Path:
     return out_dir
 
 
-def save_figure(fig: plt.Figure, out_dir: Path, filename: str) -> Path:
-    """Save a Matplotlib figure at 300 DPI with pure white background and tight bounding box."""
+def save_figure(fig: plt.Figure, out_dir: Path, filename: str) -> None:
+    """Save a Matplotlib figure at 220 DPI with pure white background and tight bounding box."""
     out_path = out_dir / filename
-    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor=PALETTE["bg"])
-    return out_path
+    fig.savefig(out_path, dpi=220, bbox_inches="tight", facecolor=PALETTE["bg"])
 
 
-def save_module_summary(out_dir: Path, metrics_df: pd.DataFrame, report_md: str) -> tuple[Path, Path]:
+def save_module_summary(out_dir: Path, metrics_df: pd.DataFrame, report_md: str) -> None:
     """Export per-module classroom summary metrics CSV and Markdown report."""
-    csv_path = out_dir / "summary_metrics.csv"
-    md_path = out_dir / "summary_report.md"
-    metrics_df.to_csv(csv_path, index=False)
-    md_path.write_text(report_md.strip() + "\n", encoding="utf-8")
-    return csv_path, md_path
+    (out_dir / "summary_metrics.csv").write_text(metrics_df.to_csv(index=False), encoding="utf-8")
+    (out_dir / "summary_report.md").write_text(report_md.strip() + "\n", encoding="utf-8")
+
+
+def save_study_guide(
+    out_dir: Path,
+    metrics_df: pd.DataFrame,
+    report_md: str,
+    guide_md: str,
+) -> None:
+    """Export summary CSV, executive summary report, and student STUDY_GUIDE.md."""
+    save_module_summary(out_dir, metrics_df, report_md)
+    (out_dir / "STUDY_GUIDE.md").write_text(guide_md.strip() + "\n", encoding="utf-8")

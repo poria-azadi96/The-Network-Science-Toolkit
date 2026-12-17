@@ -173,10 +173,17 @@ def test_module8_temporal_higherorder_and_ggm():
     assert res_corr["corr_edges"] >= res_corr["ggm_edges"]
 
 
-def test_plotting_style_and_palette():
+def test_plotting_style_and_palette(tmp_path):
+    import pandas as pd
     from shared_utils import plotting_style as ps
 
     ps.apply_workshop_style()
     for key in ("bg", "charcoal", "cobalt", "teal", "amber", "emerald", "crimson", "lightgray"):
         assert key in ps.PALETTE
     assert ps.PALETTE["bg"] == "#FFFFFF"
+
+    df = pd.DataFrame([{"metric": "x", "value": 1.0}])
+    ps.save_study_guide(tmp_path, df, "# Summary", "# Study Guide")
+    assert (tmp_path / "summary_metrics.csv").exists()
+    assert (tmp_path / "summary_report.md").exists()
+    assert (tmp_path / "STUDY_GUIDE.md").exists()
